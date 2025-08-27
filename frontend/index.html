@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>onHeels - Demo</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div>
+        <h1>onHeels — Demo</h1>
+        <div class="muted">Frontend simple (HTML + JS) que consume la API</div>
+      </div>
+      <div class="topbar">
+        <div id="who" class="muted">No autenticado</div>
+        <nav id="nav"></nav>
+      </div>
+    </header>
+
+    <section id="auth" class="card">
+      <div id="auth-forms">
+        <div class="forms-row">
+          <form id="loginForm" class="form-card">
+            <h3>Iniciar sesión</h3>
+            <label>Usuario</label>
+            <input id="login_username" required />
+            <label>Contraseña</label>
+            <input id="login_password" type="password" required />
+            <div class="form-actions">
+              <button type="submit">Ingresar</button>
+            </div>
+          </form>
+
+          <form id="registerForm" class="form-card">
+            <h3>Registro</h3>
+            <label>Nombre</label>
+            <input id="reg_name" required />
+            <label>Usuario</label>
+            <input id="reg_username" required />
+            <label>Email</label>
+            <input id="reg_email" type="email" />
+            <label>Contraseña</label>
+            <input id="reg_password" type="password" required />
+            <label>Rol</label>
+            <select id="reg_role">
+              <option value="3">Cliente</option>
+              <option value="2">Vendedor</option>
+            </select>
+            <div class="form-actions">
+              <button type="submit">Registrar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="card hidden">
+      <div class="row header-row">
+        <h3 id="dash-title">Dashboard</h3>
+        <div class="controls">
+          <button id="btn-refresh" class="small">Refrescar</button>
+          <button id="btn-logout" class="link small">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <div id="dash-content">
+        <div id="section-users" class="hidden">
+          <h4>Usuarios (admin)</h4>
+          <table id="tbl-users"><thead><tr><th>ID</th><th>Nombre</th><th>Email/Usuario</th><th>Rol</th><th></th></tr></thead><tbody></tbody></table>
+        </div>
+
+        <hr />
+
+        <div id="section-products">
+          <h4>Productos</h4>
+          <div class="layout">
+            <form id="productForm" class="form-card small-form">
+              <input id="p_id" type="hidden" />
+              <label>Nombre</label><input id="p_name" required />
+              <label>Descripción</label><textarea id="p_desc"></textarea>
+              <label>Precio</label><input id="p_price" type="number" step="0.01" required />
+              <label>Stock</label><input id="p_stock" type="number" required />
+              <label>Categoria</label><input id="p_cat" />
+              <label>Store ID</label><input id="p_store" type="number" />
+              <label>Seller ID</label><input id="p_seller" type="number" />
+              <div class="form-actions"><button id="saveProduct">Guardar producto</button></div>
+            </form>
+
+            <div class="table-wrap">
+              <table id="tbl-products"><thead><tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        <div id="section-stores">
+          <h4>Tiendas</h4>
+          <form id="storeForm" class="form-card small-form">
+            <input id="s_id" type="hidden" />
+            <label>Nombre</label><input id="s_name" required />
+            <label>Owner ID</label><input id="s_owner" type="number" />
+            <div class="form-actions"><button id="saveStore">Guardar tienda</button></div>
+          </form>
+          <div class="table-wrap">
+            <table id="tbl-stores"><thead><tr><th>ID</th><th>Nombre</th><th>Owner</th><th>Acciones</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+
+        <hr />
+
+        <div id="section-cart-orders">
+          <h4>Carrito</h4>
+          <div class="layout">
+            <div class="table-wrap">
+              <table id="tbl-cart"><thead><tr><th>ID</th><th>Producto</th><th>Cantidad</th><th>Precio</th><th></th></tr></thead><tbody></tbody></table>
+            </div>
+            <div class="card summary">
+              <div class="muted">Resumen</div>
+              <div id="cart-summary">0 items — Total: $0.00</div>
+              <div class="form-actions"><button id="btn-place-order">Crear orden</button></div>
+            </div>
+          </div>
+
+          <h4 style="margin-top:12px">Órdenes</h4>
+          <div class="table-wrap">
+            <table id="tbl-orders"><thead><tr><th>ID</th><th>Cliente</th><th>Total</th><th>Status</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div id="messages"></div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/stores.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
